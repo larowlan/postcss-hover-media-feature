@@ -188,6 +188,42 @@ html:not(.supports-touch).t-dark .foo:hover {
 }
 ```
 
+### `mediaQuery`
+
+Type: `String` Default: `hover`. Allowed values `hover` or `any-hover`.
+
+Specifies the media query to use. Before Chrome 41, the implementation of
+`@media (hover: hover)` was buggy and reported (hover: none) on non-touch-based
+computers with a mouse/trackpad. Switching to `@media (any-hover: hover)` bypasses
+the bug.
+
+```js
+// postcss.config.js
+module.exports = {
+  plugins: [
+    require('postcss-hover-media-feature')({
+      mediaQuery: 'any-hover'
+    })
+  ]
+}
+```
+
+```css
+.foo:hover {
+  color: blue;
+  text-decoration: underline;
+}
+
+/* becomes */
+
+@media (any-hover: hover) {
+  .foo:hover {
+    color: blue;
+    text-decoration: underline;
+  }
+}
+```
+
 [npm-img]: https://img.shields.io/npm/v/postcss-hover-media-feature.svg
 [npm-dl-img]: https://img.shields.io/npm/dm/postcss-hover-media-feature
 [npm-url]: https://www.npmjs.com/package/postcss-hover-media-feature

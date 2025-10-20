@@ -132,3 +132,13 @@ describe('when `fallback: true`', () => {
     )
   })
 })
+
+describe('when passing `mediaQuery`', () => {
+  it('uses a custom media query', () => {
+    run(
+      '.this-is-a-class:hover {}',
+      '@media (any-hover: hover) {.this-is-a-class:hover {}\n}',
+      { mediaQuery: 'any-hover' }
+    )
+  })
+})

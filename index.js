@@ -28,10 +28,11 @@ const selectorProcessor = selectorParser(selectors => {
 module.exports = ({
   fallback = false,
   fallbackSelector = 'html:not(.supports-touch)',
-  rootSelectors = []
+  rootSelectors = [],
+  mediaQuery = 'hover'
 } = {}) => {
   function createMediaQuery (rule, { AtRule }) {
-    let media = new AtRule({ name: 'media', params: '(hover: hover)' })
+    let media = new AtRule({ name: 'media', params: `(${mediaQuery}: hover)` })
 
     media.source = rule.source
 
@@ -46,7 +47,7 @@ module.exports = ({
     while (container !== null && container.type !== 'root') {
       if (
         container.type === 'atrule' &&
-        container.params.includes('hover: hover')
+        container.params.includes(`${mediaQuery}: hover`)
       ) {
         return true
       }
@@ -78,12 +79,12 @@ module.exports = ({
         return
       }
 
-      let mediaQuery = createMediaQuery(
+      let _mediaQuery = createMediaQuery(
         rule.clone({ selectors: hoverSelectors }),
         { AtRule }
       )
 
-      rule.after(mediaQuery)
+      rule.after(_mediaQuery)
 
       if (fallback) {
         rule.before(
